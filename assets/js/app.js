@@ -30,7 +30,6 @@ const main = () => {
   });
 
   makeTodoElement(JSON.parse(localStorage.getItem("todos")));
-
   ul.addEventListener("dragover", (e) => {
     if (
       e.target.classList.contains("card") &&
@@ -62,6 +61,13 @@ const main = () => {
       const currentTodo = { item: item, isCompleted: false };
       todos.push(currentTodo);
       localStorage.setItem("todos", JSON.stringify(todos));
+      makeTodoElement([currentTodo]);
+    }
+  });
+
+  todoinput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      addbtn.click();
     }
   });
 };
@@ -77,31 +83,24 @@ const makeTodoElement = (todoArray) => {
     const itemp = document.createElement("p");
     const clearbtn = document.createElement("button");
     const img = document.createElement("img");
-
-    //Add Classes
     card.classList.add("card");
     cbContainer.classList.add("cb-container");
     cbinput.classList.add("cb-input");
     checkSpan.classList.add("check");
     itemp.classList.add("item");
     clearbtn.classList.add("clear");
-
-    //Add Attributes
     card.setAttribute("draggable", true);
     cbinput.setAttribute("type", "checkbox");
     img.setAttribute("src", "./assets/images/icon-cross.svg");
     img.setAttribute("alt", "Clear It");
     itemp.textContent = todoObject.item;
 
-    //Add Events
     card.addEventListener("dragstart", () => {
       card.classList.add("dragging");
     });
     card.addEventListener("dragend", () => {
       card.classList.remove("dragging");
     });
-
-    //Set Elements by Parent Child
     clearbtn.appendChild(img);
     cbContainer.appendChild(cbinput);
     cbContainer.appendChild(checkSpan);
